@@ -1,0 +1,15 @@
+inputs
+runs/*
+!runs/demo
+reference
+*.zip
+.env
+.venv
+__pycache__
+secrets
+imports
+backups
+setup-state.json
+*.dump
+*.sqlite3
+tests

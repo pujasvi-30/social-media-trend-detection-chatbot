@@ -1,0 +1,82 @@
+x-db-environment: &db-environment
+  MEDALERT_BACKEND: postgres
+  PG_HOST: db
+  PG_USER: medalert
+  PG_DATABASE: ${MEDALERT_DATABASE:-medalert}
+  PG_PASSWORD_FILE: /run/secrets/db_password
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: medalert
+      POSTGRES_USER: medalert
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./database/initial_data.sql:/docker-entrypoint-initdb.d/10-initial_data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medalert -d medalert"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      target: dashboard
+    environment:
+      <<: *db-environment
+      MEDALERT_CONTAINER: "1"
+      MEDALERT_RUN_ID: ${MEDALERT_RUN_ID:-}
+      MEDALERT_PROVIDER: ${MEDALERT_PROVIDER:-gemini}
+      MEDALERT_MODEL: ${MEDALERT_MODEL:-}
+      MEDALERT_ENABLE_CHAT: ${MEDALERT_ENABLE_CHAT:-false}
+      MEDALERT_REVIEWER: ${MEDALERT_REVIEWER:-local-analyst}
+    secrets: [db_password, openai_api_key, anthropic_api_key, gemini_api_key]
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./imports:/imports:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+  worker:
+    profiles: ["tools"]
+    build:
+      context: .
+      target: pipeline
+    environment:
+      <<: *db-environment
+      MEDALERT_PROVIDER: ${MEDALERT_PROVIDER:-gemini}
+      MEDALERT_MODEL: ${MEDALERT_MODEL:-}
+    secrets: [db_password, openai_api_key, anthropic_api_key, gemini_api_key]
+    volumes:
+      - ./inputs:/inputs:ro
+      - ./config.example.json:/app/config.example.json:ro
+      - pipeline-work:/app/work
+      - model-cache:/app/cache
+    depends_on:
+      db:
+        condition: service_healthy
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+  openai_api_key:
+    file: ./secrets/openai_api_key.txt
+  anthropic_api_key:
+    file: ./secrets/anthropic_api_key.txt
+  gemini_api_key:
+    file: ./secrets/gemini_api_key.txt
+volumes:
+  postgres-data:
+  pipeline-work:
+  model-cache:

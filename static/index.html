@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MedAlert — Social signal intelligence</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">M+</span><div><strong>MedAlert</strong><small>Social signal intelligence</small></div></div>
+    <nav><button class="nav active" data-page="dashboard">Dashboard</button><button class="nav" data-page="signals">High-priority</button><button class="nav" data-page="candidates">Candidate queue</button><button class="nav" data-page="audit">Audit</button><button class="nav" data-page="analyst">Analyst</button><button class="nav" data-page="method">Method</button></nav>
+    <span class="live" id="systemStatus"><i></i> Loading…</span>
+  </header>
+  <main>
+    <section id="dashboard" class="page active">
+      <div class="hero"><div><p class="eyebrow">EARLY SIGNAL DETECTION</p><h1>See small conversations<br>before they become large ones.</h1><p>Multilingual evidence grouping and deterministic prioritization across the loaded dataset, with analyst verification built in.</p><button class="primary" data-go="signals">Explore signals →</button></div><div class="hero-card"><span>Current evidence snapshot</span><b id="runDate">Loaded dataset</b><div class="quality"><div><strong id="topPriority">—</strong><small>Top priority</small></div><div><strong id="avgConfidence">—</strong><small>Avg confidence</small></div><div><strong id="evidenceTotal">—</strong><small>Evidence posts</small></div></div></div></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid two"><article class="panel"><div class="panel-head"><div><p class="eyebrow">PRIORITY QUEUE</p><h2>Surfaced candidates</h2></div><button class="text-btn" data-go="signals">View all</button></div><div id="topSignals" class="signal-list"></div></article><article class="panel"><p class="eyebrow">EVIDENCE GOVERNANCE</p><h2>Detection funnel</h2><div id="funnel" class="funnel"></div><div class="callout">Candidate episodes remain reviewable even when they are not promoted to the high-priority signal layer. Exclusions are retained in the audit.</div></article></div>
+    </section>
+
+    <section id="signals" class="page">
+      <div class="page-title"><div><p class="eyebrow">HUMAN-IN-THE-LOOP REVIEW</p><h1>Surfaced candidates</h1><p>Algorithmically prioritized discussions. They remain hypotheses until reviewed by a domain expert.</p></div><a class="secondary" href="/api/reviews.csv">Export reviews</a></div>
+      <div class="toolbar"><input id="search" placeholder="Search terms, products or cluster…"><select id="topicFilter"><option value="">All topics</option></select><select id="languageFilter"><option value="">All languages</option></select><select id="stateFilter"><option value="">All relevance states</option></select><select id="sortFilter"><option value="priority">Priority</option><option value="relevance">Relevance</option><option value="recent">Most recent</option><option value="growth">Fastest growth</option></select></div>
+      <p class="results-count" id="resultsCount"></p><div id="signalGrid" class="cards"></div>
+    </section>
+
+    <section id="candidates" class="page">
+      <div class="page-title"><div><p class="eyebrow">TRANSPARENT REVIEW QUEUE</p><h1>Candidate episodes</h1><p>All selected recent episodes are available here for analyst review.</p></div><a class="secondary" href="/api/reviews.csv">Export reviews</a></div>
+      <div id="candidateWarning" class="warning hidden"></div>
+      <div class="toolbar candidate-toolbar"><input id="candidateSearch" placeholder="Search candidate, product, keyword or ID…"><select id="candidateCategory"><option value="">All categories</option></select><select id="candidateStatus"><option value="">All statuses</option></select><select id="candidateDecision"><option value="">All curation outcomes</option></select><select id="candidateSort"><option value="priority">Priority</option><option value="confidence">Confidence</option><option value="recent">Most recent</option><option value="growth">Fastest growth</option></select></div>
+      <p class="results-count" id="candidateResultsCount"></p><div id="candidateGrid" class="cards"></div>
+    </section>
+
+    <section id="audit" class="page">
+      <div class="page-title"><div><p class="eyebrow">TRACEABLE PIPELINE</p><h1>Audit and discovery</h1><p>Cluster inventory, retained candidate evidence and explicit curation exclusions.</p></div></div>
+      <div id="auditKpis" class="kpis audit-kpis"></div>
+      <div class="grid two audit-grid"><article class="panel"><div class="panel-head"><div><p class="eyebrow">DISCOVERY LAYER</p><h2>Semantic clusters</h2></div><input id="clusterSearch" class="compact-search" placeholder="Filter clusters…"></div><div id="clusterTable" class="data-table"></div></article><article class="panel"><div class="panel-head"><div><p class="eyebrow">CURATION AUDIT</p><h2>Excluded candidate evidence</h2></div><input id="exclusionSearch" class="compact-search" placeholder="Filter exclusions…"></div><div id="exclusionTable" class="data-table"></div></article></div>
+    </section>
+
+    <section id="analyst" class="page">
+      <div class="page-title"><div><p class="eyebrow">GROUNDED ANALYST</p><h1>What would you like to investigate?</h1><p>Explore surfaced signals or the complete candidate queue, then ask the configured LLM using only traceable evidence.</p></div></div>
+      <div class="analyst-shell"><aside><div class="bot-avatar">M+</div><strong>MedAlert Analyst</strong><small id="geminiStatus">Checking provider…</small><button id="homeChat">⌂ Home</button><button id="backChat">← Back</button></aside><div class="chat"><div id="chatMessages"></div><div id="chatOptions" class="chat-options"></div><form id="llmForm" class="llm-form"><label for="llmInput">Ask the grounded assistant</label><div><input id="llmInput" maxlength="1200" placeholder="Ask about a signal, its evidence, scores or limitations…"><button class="primary" id="llmAsk" type="submit">Ask assistant</button></div><small id="llmHelp">Answers cite only signal IDs and record IDs in knowledge.json.</small></form></div></div>
+    </section>
+
+    <section id="method" class="page">
+      <div class="page-title"><div><p class="eyebrow">MODEL CARD</p><h1>Transparent by design</h1><p>What the system does, which layer is being displayed, and what still requires human judgment.</p></div></div>
+      <div class="method-grid"><article class="panel"><h2>Pipeline</h2><ol><li><b>Prepare</b><span>Screen the complete source dataset, normalize text and remove exact duplicate text; preserve near matches for analyst review.</span></li><li><b>Classify</b><span>Use structured LLM classification on unique candidate posts to identify signal categories.</span></li><li><b>Discover</b><span>Embed and cluster primary issue categories while preserving excluded and noise records.</span></li><li><b>Score</b><span>Compare recent and baseline windows using deterministic emergence, confidence and impact components.</span></li><li><b>Curate</b><span>Surface algorithmically grouped episodes while retaining exclusions for review.</span></li><li><b>Verify</b><span>Analysts inspect evidence and mark Confirmed, Watch, or Not a signal.</span></li></ol></article><article class="panel"><h2>Interpretation layers</h2><div class="metric-explain"><b>Cluster</b><span>A semantically related discovery group; not automatically a signal.</span></div><div class="metric-explain"><b>Candidate</b><span>A time-bounded episode meeting deterministic scoring thresholds.</span></div><div class="metric-explain"><b>Surfaced</b><span>An algorithmic candidate surfaced for analyst review; not human-validated.</span></div><div class="metric-explain"><b>Validated</b><span>Reserved for an analyst-confirmed result; the model cannot grant this label.</span></div><div class="warning">Scores prioritize review. They are not clinical-risk or causality estimates.</div></article><article class="panel full"><h2>Safety boundary</h2><p>MedAlert identifies conversation patterns. It does not establish causality, adverse-event incidence, product quality, or medical truth. The LLM is restricted to packaged signals and candidate evidence and must not give dosing or treatment advice. Every business, regulatory or safety conclusion requires human review.</p></article></div>
+    </section>
+  </main>
+
+  <dialog id="detailModal"><button class="close" id="closeModal">×</button><div id="detailContent"></div></dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+cluster_id,signal_category,unique_post_count,brands,top_keywords,representative_record_ids
+CL-AVL-001,availability,4,Lantus,lantus;shortage;pharmacy;stock,MED001;MED002
+CL-UNU-001,unusual_behaviour,3,Toujeo,toujeo;efficacy;glucose,MED004

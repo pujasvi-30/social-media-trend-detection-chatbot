@@ -1,0 +1,14 @@
+{
+  "overall": {
+    "input_signal_mentions": 7,
+    "clustering_signal_mentions": 7,
+    "excluded_signal_mentions": 0,
+    "unique_canonical_posts": 4,
+    "clusters": 2,
+    "clustered_mentions": 6,
+    "noise_mentions": 1,
+    "coverage": 0.857143,
+    "noise_rate": 0.142857,
+    "weighted_within_category_silhouette": 0.65
+  }
+}

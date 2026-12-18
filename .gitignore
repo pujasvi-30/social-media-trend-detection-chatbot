@@ -1,0 +1,33 @@
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+secrets/
+
+# Original company data
+inputs/Insulin Data for Hackathon.xlsx
+database/initial_data.sql
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+backups/
+
+# Generated run outputs
+runs/
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local configuration
+setup-state.json
+config.json
+
+# Operating system files
+.DS_Store
+Thumbs.db

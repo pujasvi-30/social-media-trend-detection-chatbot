@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "package_type": "medalert_grounded_signal_knowledge",
+  "snapshot": {
+    "surfaced_signals": 2,
+    "surfaced_evidence_records": 3,
+    "curation_excluded_records": 1
+  },
+  "signals": [
+    {
+      "signal_id": "SIG-LANTUS",
+      "name": "Lantus supply shortage",
+      "status": "emerging",
+      "priority_band": "high",
+      "evidence_tier": "multi_source",
+      "classification": {
+        "primary_category": "availability",
+        "categories": ["availability", "product_switch"],
+        "products": ["Lantus", "Lantus Solostar"],
+        "devices": [],
+        "locations": ["US"]
+      },
+      "scores": {"emergence": 0.73, "confidence": 0.90, "impact": 0.68, "priority": 0.74},
+      "evidence_metrics": {
+        "post_count": 2,
+        "source_count": 2,
+        "language_count": 1,
+        "active_days": 2,
+        "recent_post_count": 2,
+        "baseline_post_count": 0,
+        "growth_ratio_smoothed": 5.0
+      },
+      "timeline": {"first_post_date": "2026-08-12", "last_post_date": "2026-08-16"},
+      "interpretation": {
+        "evidence_summary": "Two users report difficulty obtaining Lantus.",
+        "why_flagged": "Recent multi-source reports exceed baseline evidence.",
+        "limitations": "Small social evidence set without official supply verification.",
+        "suggested_analyst_action": "Verify regional distribution status."
+      },
+      "representative_record_ids": ["MED001", "MED002"],
+      "evidence": [
+        {
+          "record_id": "MED001",
+          "date": "2026-08-12",
+          "source": "Reddit",
+          "language": "English",
+          "english_summary": "A user reports that Lantus is unavailable at a local pharmacy.",
+          "curation_fit_reason": "Direct availability report.",
+          "low_engagement": true,
+          "representative": true
+        },
+        {
+          "record_id": "MED002",
+          "date": "2026-08-16",
+          "source": "X",
+          "language": "English",
+          "english_summary": "A user reports another pharmacy stock-out.",
+          "curation_fit_reason": "Independent availability report.",
+          "low_engagement": true,
+          "representative": true
+        }
+      ]
+    },
+    {
+      "signal_id": "SIG-LYUMJEV",
+      "name": "Lyumjev pump site reaction",
+      "status": "watchlist",
+      "priority_band": "medium",
+      "evidence_tier": "preliminary",
+      "classification": {
+        "primary_category": "unusual_behaviour",
+        "categories": ["formulation", "unusual_behaviour"],
+        "products": ["Lyumjev"],
+        "devices": ["Pump"],
+        "locations": []
+      },
+      "scores": {"emergence": 0.58, "confidence": 0.75, "impact": 0.64, "priority": 0.58},
+      "evidence_metrics": {
+        "post_count": 1,
+        "source_count": 1,
+        "language_count": 1,
+        "active_days": 1,
+        "recent_post_count": 1,
+        "baseline_post_count": 0,
+        "growth_ratio_smoothed": 3.0
+      },
+      "timeline": {"first_post_date": "2026-08-12", "last_post_date": "2026-08-12"},
+      "interpretation": {
+        "evidence_summary": "A user reports an infusion-site reaction.",
+        "why_flagged": "A coherent recent report is retained for watchlist review.",
+        "limitations": "Preliminary single-source evidence.",
+        "suggested_analyst_action": "Monitor for independent reports."
+      },
+      "representative_record_ids": ["MED003"],
+      "evidence": [
+        {
+          "record_id": "MED003",
+          "date": "2026-08-12",
+          "source": "Reddit",
+          "language": "English",
+          "english_summary": "A user reports burning at a pump infusion site while using Lyumjev.",
+          "curation_fit_reason": "Direct site-reaction report.",
+          "low_engagement": true,
+          "representative": true
+        }
+      ]
+    }
+  ],
+  "methodology": {"priority_formula": "0.55 emergence + 0.25 confidence + 0.20 impact"},
+  "global_limitations": ["Social evidence is not clinical verification."]
+}

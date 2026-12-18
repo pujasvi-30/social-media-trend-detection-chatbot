@@ -1,0 +1,4 @@
+episode_id,cluster_id,mention_id,record_id,signal_category,analysis_date,focal_brand,language,source,title,content,english_summary,classification_reason,classification_confidence,cluster_probability,low_engagement_flag,is_representative
+EP-LANTUS,CL-AVL-001,M1,MED001,availability,2026-08-12,Lantus,English,Reddit,Shortage,Could not find Lantus locally,A user reports that Lantus is unavailable at a local pharmacy,Direct availability report,0.94,0.91,1,1
+EP-LANTUS,CL-AVL-001,M2,MED002,availability,2026-08-16,Lantus,English,X,Stock out,Another pharmacy had no stock,A user reports another pharmacy stock-out,Independent availability report,0.92,0.88,1,1
+EP-TOUJEO,CL-UNU-001,M3,MED004,unusual_behaviour,2026-08-19,Toujeo,English,Reddit,Efficacy concern,Toujeo does not seem to work as before,A user reports a possible loss of efficacy,Specific efficacy concern,0.84,0.76,1,1

@@ -1,0 +1,33 @@
+{
+  "domain": "Social-media discussions about medicines, patient experience, access and delivery devices",
+  "columns": {},
+  "date_format": null,
+  "sheet": 0,
+  "categories": {
+    "availability": "Difficulty obtaining a product; stock-outs or access changes. An isolated donation request alone is not a shortage.",
+    "product_switch": "Reported switching between products, with reasons or changed experience.",
+    "formulation": "Formulation, delivery device or compatibility problems.",
+    "unusual_behaviour": "A newly reported unexpected change in product behaviour or user experience.",
+    "has_anyone_else": "Peer corroboration requests about a specific unusual experience. A generic question is not sufficient."
+  },
+  "include_terms": [],
+  "exclude_terms": [],
+  "router_keywords": [],
+  "batch_size": 5,
+  "requests_per_minute": 10,
+  "max_api_calls": 50,
+  "max_text_chars": 6000,
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "min_cluster_size": 3,
+  "min_samples": 2,
+  "episode_gap_days": 14,
+  "recent_days": 14,
+  "baseline_days": 28,
+  "priority_threshold": 0.65,
+  "min_recent_posts": 3,
+  "min_sources": 2,
+  "min_active_days": 2,
+  "low_engagement_threshold": 2,
+  "category_impact": {},
+  "default_impact": 0.5
+}
